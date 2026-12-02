@@ -10,5 +10,5 @@ Stock screening and shorting Algorithm
 3. Run File: **db_init.py**
 4. Run File: **load_tickers.py**
 5. Run File: **load_bars.py**
-Note: load_bars and load_tickers both have TEST_MODE set to True at the top, 
+Note: load_tickers has TEST_MODE set to True at the top, load_bars is set to TEST, if you want to load all daily bars (~= 5m rows) set MODE = INIT
 simply set it to False to load the whole dataset.
