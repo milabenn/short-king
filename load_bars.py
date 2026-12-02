@@ -10,8 +10,11 @@ from datetime import date, timedelta
 import os
 from massive import RESTClient
 
-TEST_MODE = True
+TEST = 1
+NIGHTLY = 2
+INIT = 3
 
+MODE = NIGHTLY
 
 
 yesterday = date.today() - timedelta(1)
@@ -21,11 +24,11 @@ client = RESTClient(api_key=os.environ["MASSIVE_API_KEY"])
 conn = sqlite3.connect("data/market.db")
 cur = conn.cursor()
 
-
-
-if TEST_MODE == True:
-    DAYS_BACK = 5
-else:
+if MODE == TEST:
+    DAYS_BACK = 3
+elif MODE == NIGHTLY:
+    DAYS_BACK = 7
+elif MODE == INIT:
     DAYS_BACK = 700
 
 # select distinct means only pick one time stamp, 
@@ -79,11 +82,6 @@ if count == 0:
     print("Everything's already up to date.")
 else:
     print("All done for", yesterday,".", count, "Rows saved")
-
-
-
-    
-
 
 
 
